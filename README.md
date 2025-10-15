@@ -1,8 +1,8 @@
-newdata-fut
+Projeto Final - Machine Learning Aplicada I
 ============
 
-Automacao completa para preparacao de dados de partidas de futebol, treino de
-modelos de previsao de resultados e geracao de relatorios comparativos.
+Automação completa para preparação de dados de partidas de futebol, treino de
+modelos de previsão de resultados e geração de relatorios comparativos.
 
 
 Requisitos
@@ -126,8 +126,6 @@ Adapte o snippet acima conforme o shell utilizado (Windows PowerShell/CMD
 precisara de scripts separados).
 
 
-
-
 Aplicacao Web (Streamlit)
 ------------------------
 Um prototipo de interface esta disponivel em `app.py`. Depois de treinar os modelos, execute:
@@ -136,4 +134,4 @@ Um prototipo de interface esta disponivel em `app.py`. Depois de treinar os mode
 streamlit run app.py
 ```
 
-A aplicacao permite escolher dois times, aplica o mesmo pipeline de preprocessamento e exibe a previsao do resultado. Certifique-se de que a pasta `models/` contenha os artefatos `.joblib` recem-treinados antes de iniciar o Streamlit.
+A aplicação permite escolher dois times, aplica o mesmo pipeline de preprocessamento e exibe a previsao do resultado. Certifique-se de que a pasta `models/` contenha os artefatos `.joblib` recem-treinados antes de iniciar o Streamlit.
