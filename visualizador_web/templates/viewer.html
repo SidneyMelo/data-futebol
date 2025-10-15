@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualizador JSON</title>
+  <link href="{{ url_for('static', filename='style.min.css', v=cache_buster) }}" rel="stylesheet">
+  <style>
+    :root { --bg:#f4f7f9; --card:#fff; --text:#222; --muted:#6b7280; --primary:#2563eb; --ring:#c7d2fe; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--bg); margin: 0; padding: 24px; color: var(--text); }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .card { background: var(--card); border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.08); overflow: hidden; }
+    .card-header { display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid #eef2f7; }
+    .title { margin:0; font-size: 20px; font-weight: 600; }
+    .breadcrumbs { font-size: 12px; color: var(--muted); }
+    .toolbar { display:flex; gap:8px; flex-wrap: wrap; }
+    .btn { appearance:none; border:1px solid #e5e7eb; background:#fff; padding:8px 10px; border-radius:8px; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+    .btn:hover { border-color:#d1d5db; }
+    .btn.primary { background: var(--primary); color:#fff; border-color: var(--primary); }
+    .btn:focus { outline:none; box-shadow:0 0 0 3px var(--ring); }
+    .search { position: relative; }
+    .search input { width: 220px; padding:8px 10px; border:1px solid #e5e7eb; border-radius:8px; font-size:13px; }
+    .card-body { display:flex; min-height: 60vh; }
+    /* Sidebar (coleções encontradas) */
+    .layout { display:flex; gap:0; }
+    .side { width:260px; border-right:1px solid #eef2f7; padding:12px; display:none; }
+    .side h3 { margin:4px 0 8px 0; font-size:13px; color:#334155; }
+    .side ul { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px; }
+    .side li { padding:8px 10px; border:1px solid #e5e7eb; border-radius:8px; cursor:pointer; background:#fff; display:flex; justify-content:space-between; align-items:center; }
+    .side li:hover { border-color:#d1d5db; }
+    .side li.active { border-color:#2563eb; box-shadow:0 0 0 3px #c7d2fe; }
+    .dark .side { border-color:#1f2937; }
+    .dark .side li { background:#0f172a; border-color:#1f2937; }
+    .dark .side li.active { border-color:#60a5fa; box-shadow:0 0 0 3px #1d4ed8; }
+    .panel { flex:1; padding:16px 18px; }
+    .panel.hidden { display:none; }
+    pre.raw { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 12px; line-height:1.45; background:#0b1020; color:#e6edf3; padding:16px; border-radius:8px; overflow:auto; }
+    .meta { font-size:12px; color:var(--muted); margin-left:8px; }
+    .footer { padding: 12px 18px 18px; border-top:1px solid #eef2f7; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; }
+    .pill { padding:2px 8px; background:#f1f5f9; border-radius:999px; font-variant-numeric: tabular-nums; }
+
+    /* Tree */
+    .tree { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 12px; }
+    .tree details { margin-left: 16px; }
+    .tree details>summary { cursor: pointer; list-style: none; }
+    .tree summary::-webkit-details-marker { display:none; }
+    .tree .key { color:#0f766e; }
+    .tree .type { color:#64748b; }
+    .tree .string { color:#16a34a; }
+    .tree .number { color:#2563eb; }
+    .tree .boolean { color:#9333ea; }
+    .tree .null { color:#ef4444; }
+    .tree .pair { display:inline; }
+
+    /* Dark mode */
+    .dark { --bg:#0b1220; --card:#0f172a; --text:#e5e7eb; --muted:#9aa4b2; --primary:#60a5fa; --ring:#1d4ed8; }
+    .dark .card { box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+    .dark pre.raw { background:#0a0f1a; color:#e6edf3; }
+    .dark .btn { background:#0f172a; color:var(--text); border-color:#1f2937; }
+    .dark .btn.primary { background: var(--primary); color:#0b1220; border-color: var(--primary); }
+    .dark .card-header, .dark .footer { border-color:#1f2937; }
+    .dark .search input { background:#0b1220; color:var(--text); border-color:#1f2937; }
+
+    /* Table view */
+    .table-wrap { overflow:auto; max-height:70vh; border:1px solid #e5e7eb; border-radius:10px; }
+    table.data { border-collapse: separate; border-spacing: 0; width:100%; font-size:12px; }
+    table.data thead th { position: sticky; top: 0; background:#f8fafc; text-align:left; padding:8px 10px; border-bottom:1px solid #e5e7eb; cursor:pointer; white-space:nowrap; }
+    table.data thead th.sort-asc::after { content:" \25B2"; }
+    table.data thead th.sort-desc::after { content:" \25BC"; }
+    table.data tbody td { padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align: top; }
+    .kbd { font: 11px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono"; background:#eef2ff; border:1px solid #e0e7ff; padding:1px 6px; border-radius:6px; }
+    .pager { display:flex; gap:8px; align-items:center; margin-top:8px; }
+    .pager .btn { padding:6px 8px; }
+    .muted-sm { font-size:11px; color:var(--muted); }
+
+    /* Card view (used when there are few columns or very wide content) */
+    .cards { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:12px; }
+    .card-item { border:1px solid #e5e7eb; border-radius:10px; padding:10px; background:#fff; }
+    .card-item h4 { margin:0 0 6px 0; font-size:13px; }
+    .card-item .kv { display:flex; gap:6px; }
+    .card-item .kv b { color:#334155; }
+    .dark .card-item { background:#0f172a; border-color:#1f2937; }
+    .dark table.data thead th { background:#0f172a; border-color:#1f2937; }
+    .dark .table-wrap { border-color:#1f2937; }
+
+    /* Graph/UML view */
+    .map-wrap { position: relative; height: 70vh; border:1px solid #e5e7eb; border-radius:10px; overflow: hidden; background: linear-gradient(180deg,#f8fafc, #eef2f7); }
+    .map-tools { position:absolute; top:10px; left:10px; display:flex; gap:6px; z-index:2; }
+    .map-tools .btn { padding:6px 8px; backdrop-filter: blur(4px); }
+    svg.map { width:100%; height:100%; display:block; }
+    .edge { stroke:#94a3b8; stroke-width:1.5; fill:none; }
+    .node { filter: drop-shadow(0 4px 10px rgba(0,0,0,.12)); }
+    .node-rect { fill:url(#nodeGradient); stroke:#cbd5e1; stroke-width:1; rx:10; }
+    .node-title { font: 600 12px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#0f172a; }
+    .node-sub { font: 11px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas; fill:#334155; }
+    .dark .map-wrap { background: radial-gradient(1200px 800px at 20% 0%, #0b1220, #0a0f1a); border-color:#1f2937; }
+    .dark .edge { stroke:#475569; }
+    .dark .node-rect { stroke:#1f2937; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h1 class="title">Estrutura do JSON</h1>
+          <div class="breadcrumbs">
+            <a href="{{ url_for('index') }}">&larr; Enviar outro arquivo</a>
+            <span class="meta" id="meta-counts"></span>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="search">
+            <input id="q" type="search" placeholder="Buscar (chave/valor)…" aria-label="Buscar no JSON">
+          </div>
+          <label class="btn" style="gap:6px; align-items:center;">
+            <input type="checkbox" id="filterOnly" style="margin:0"> Somente correspondências
+          </label>
+          <button class="btn" id="expandBtn">Expandir tudo</button>
+          <button class="btn" id="collapseBtn">Recolher tudo</button>
+          <button class="btn" id="copyBtn">Copiar</button>
+          <button class="btn" id="downloadBtn">Baixar .json</button>
+          <button class="btn" id="csvBtn" title="Exportar lista como CSV" style="display:none;">Exportar CSV</button>
+          <a class="btn" href="{{ url_for('clear_session') }}">Limpar sessão</a>
+          <button class="btn primary" id="tabTree">Árvore</button>
+          <button class="btn" id="tabRaw">Raw</button>
+          <button class="btn" id="tabTable" style="display:none;">Tabela</button>
+          <button class="btn" id="tabMap">Mapa</button>
+          <button class="btn" id="darkBtn" title="Alternar tema">Tema</button>
+        </div>
+      </div>
+
+      <div class="card-body layout">
+        <aside class="side" id="sidePanel">
+          <h3>Coleções</h3>
+          <ul id="collList"></ul>
+          <div class="muted-sm" id="collHelp" style="margin-top:6px;">Detecto listas de objetos (tabelas) em qualquer nível.</div>
+        </aside>
+        <div class="panels" style="flex:1; display:flex;">
+          <div class="panel" id="treePanel">
+            <div id="json-renderer" class="tree"></div>
+          </div>
+          <div class="panel hidden" id="rawPanel">
+            <pre class="raw" id="rawPre">Carregando…</pre>
+          </div>
+          <div class="panel hidden" id="tablePanel">
+            <div id="tableInfo" class="muted-sm" style="margin-bottom:6px;"></div>
+            <div class="table-wrap">
+              <table class="data" id="dataTable">
+                <thead><tr id="tableHead"></tr></thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+            <div class="pager" id="pager" style="display:none;">
+              <button class="btn" id="prevPage">◀</button>
+              <span id="pageLabel" class="muted-sm"></span>
+              <button class="btn" id="nextPage">▶</button>
+            </div>
+          </div>
+          <div class="panel hidden" id="mapPanel">
+            <div class="map-wrap" id="mapWrap">
+              <div class="map-tools">
+                <button class="btn" id="fitBtn" title="Ajustar ao conteúdo">Fit</button>
+                <button class="btn" id="zoomInBtn">+</button>
+                <button class="btn" id="zoomOutBtn">−</button>
+                <button class="btn" id="resetBtn">Reset</button>
+              </div>
+              <svg class="map" id="mapSvg" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="nodeGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#f1f5f9" />
+                  </linearGradient>
+                </defs>
+                <g id="mapViewport">
+                  <g id="edges"></g>
+                  <g id="nodes"></g>
+                </g>
+              </svg>
+            </div>
+            <div class="muted-sm" style="margin-top:6px;">Arraste para mover, use roda do mouse para zoom. Clique no nó para colapsar/expandir filhos.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span id="status">Pronto</span>
+        <span class="pill" id="sizeInfo"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Prefer embedded data; otherwise fetch from API
+    let embedded;
+    try { embedded = {{ data | tojson | safe }}; } catch(e) { embedded = undefined; }
+
+    const container = document.getElementById('json-renderer');
+    const treePanel = document.getElementById('treePanel');
+    const rawPanel  = document.getElementById('rawPanel');
+    const rawPre    = document.getElementById('rawPre');
+    const q         = document.getElementById('q');
+    const statusEl  = document.getElementById('status');
+    const metaEl    = document.getElementById('meta-counts');
+    const sizeInfo  = document.getElementById('sizeInfo');
+
+    const tabTree = document.getElementById('tabTree');
+    const tabRaw  = document.getElementById('tabRaw');
+    const expandBtn = document.getElementById('expandBtn');
+    const collapseBtn = document.getElementById('collapseBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const csvBtn = document.getElementById('csvBtn');
+    const filterOnly = document.getElementById('filterOnly');
+    const darkBtn = document.getElementById('darkBtn');
+
+    const tabTable = document.getElementById('tabTable');
+    const tablePanel = document.getElementById('tablePanel');
+    const tableHead = document.getElementById('tableHead');
+    const tableBody = document.getElementById('tableBody');
+    const tableInfo = document.getElementById('tableInfo');
+    const pager = document.getElementById('pager');
+    const prevPage = document.getElementById('prevPage');
+    const nextPage = document.getElementById('nextPage');
+    const pageLabel = document.getElementById('pageLabel');
+
+    const tabMap = document.getElementById('tabMap');
+    const mapPanel = document.getElementById('mapPanel');
+    const mapSvg = document.getElementById('mapSvg');
+    const mapViewport = document.getElementById('mapViewport');
+    const edgesLayer = document.getElementById('edges');
+    const nodesLayer = document.getElementById('nodes');
+    const fitBtn = document.getElementById('fitBtn');
+    const zoomInBtn = document.getElementById('zoomInBtn');
+    const zoomOutBtn = document.getElementById('zoomOutBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let data = embedded;
+
+    // --- Collections sidebar elements and state ---
+    const sidePanel = document.getElementById('sidePanel');
+    const collList = document.getElementById('collList');
+    const collHelp = document.getElementById('collHelp');
+
+    let collections = [];          // [{ path, arr }]
+    let currentCollection = -1;    // index
+
+    // --------- Helpers ---------
+    function escapeHtml(s){ return String(s).replace(/[&<>"]/g, c=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+    function sizeof(obj){ try { return new Blob([JSON.stringify(obj)]).size; } catch(e) { return 0; } }
+    function humanBytes(n){ if(!n) return ''; const u=['B','KB','MB','GB']; let i=0; while(n>=1024 && i<u.length-1){ n/=1024; i++; } return n.toFixed(1)+' '+u[i]; }
+    function setStatus(msg){ statusEl.textContent = msg; }
+    function isPlainObject(o){ return Object.prototype.toString.call(o)==='[object Object]'; }
+    function isArrayOfObjects(arr){ return Array.isArray(arr) && arr.length>0 && arr.every(x=> isPlainObject(x)); }
+
+    function csvEscape(v){ if (v==null) return ''; const s= typeof v==='string'? v : JSON.stringify(v); const needs = /[",\n]/.test(s); return needs ? '"'+s.replace(/"/g,'""')+'"' : s; }
+    function arrayToCSV(arr){ const keys = Array.from(arr.reduce((set,row)=>{ Object.keys(row||{}).forEach(k=>set.add(k)); return set; }, new Set())); const header = keys.join(','); const lines = arr.map(r=> keys.map(k=> csvEscape(r==null? '' : r[k])).join(',')); return [header, ...lines].join('\n'); }
+
+    function downloadJSON(){ const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'data.json'; a.click(); URL.revokeObjectURL(a.href); setStatus('Download iniciado'); }
+    function downloadCSV(){ const csv = arrayToCSV(data); const blob = new Blob([csv], {type:'text/csv;charset=utf-8'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'data.csv'; a.click(); URL.revokeObjectURL(a.href); setStatus('CSV exportado'); }
+
+    function updateMeta(d){
+      if (Array.isArray(d)) metaEl.textContent = `Lista [itens: ${d.length}]`;
+      else if (d && typeof d === 'object') metaEl.textContent = `Objeto {chaves: ${Object.keys(d).length}}`;
+      else metaEl.textContent = `Tipo: ${typeof d}`;
+      sizeInfo.textContent = humanBytes(sizeof(d));
+      csvBtn.style.display = isArrayOfObjects(d) ? 'inline-flex' : 'none';
+    }
+
+    async function ensureData(){ if (data !== undefined) return data; setStatus('Carregando da API…'); const res = await fetch('{{ url_for('api_data') }}'); if (!res.ok) { setStatus('Nenhum JSON carregado.'); return undefined; } data = await res.json(); return data; }
+
+    let tableState = { keys: [], rows: [], page: 1, perPage: 20, sortKey: null, sortDir: 1 };
+
+    function toRows(arr){
+      const keys = Array.from(arr.reduce((set,row)=>{ Object.keys(row||{}).forEach(k=>set.add(k)); return set; }, new Set()));
+      const rows = arr.map(r=> keys.map(k=> r!=null && r.hasOwnProperty(k) ? r[k] : ''));
+      return { keys, rows };
+    }
+
+    function formatCell(v){
+      if (v==null) return '';
+      if (typeof v === 'object') return `<code>${escapeHtml(JSON.stringify(v))}</code>`;
+      return escapeHtml(String(v));
+    }
+
+    function buildHead(keys){
+      tableHead.innerHTML = '';
+      keys.forEach(k=>{
+        const th = document.createElement('th');
+        th.textContent = k;
+        th.dataset.key = k;
+        th.addEventListener('click', ()=> sortBy(k));
+        if (tableState.sortKey === k) th.classList.add(tableState.sortDir>0? 'sort-asc':'sort-desc');
+        tableHead.appendChild(th);
+      });
+    }
+
+    function buildBody(){
+      const start = (tableState.page-1)*tableState.perPage;
+      const end = start + tableState.perPage;
+      const slice = tableState.rows.slice(start, end);
+      tableBody.innerHTML = slice.map(r=> `<tr>${r.map(c=> `<td>${formatCell(c)}</td>`).join('')}</tr>`).join('');
+      const totalPages = Math.max(1, Math.ceil(tableState.rows.length / tableState.perPage));
+      pager.style.display = totalPages>1 ? 'flex' : 'none';
+      pageLabel.textContent = `Página ${tableState.page} / ${totalPages}`;
+      prevPage.disabled = tableState.page<=1; nextPage.disabled = tableState.page>=totalPages;
+    }
+
+    function applySort(){
+      if (!tableState.sortKey) return;
+      const idx = tableState.keys.indexOf(tableState.sortKey);
+      tableState.rows.sort((a,b)=>{
+        const va = a[idx];
+        const vb = b[idx];
+        const sa = (va==null? '': String(va)).toLowerCase();
+        const sb = (vb==null? '': String(vb)).toLowerCase();
+        if (sa<sb) return -1*tableState.sortDir; if (sa>sb) return 1*tableState.sortDir; return 0;
+      });
+    }
+
+    function sortBy(key){
+      if (tableState.sortKey === key) tableState.sortDir *= -1; else { tableState.sortKey = key; tableState.sortDir = 1; }
+      buildHead(tableState.keys); // refresh arrows
+      applySort();
+      tableState.page = 1; buildBody();
+    }
+
+    function renderTable(arr){
+      const {keys, rows} = toRows(arr);
+      tableState.keys = keys; tableState.rows = rows; tableState.page = 1; tableState.sortKey=null; tableState.sortDir=1;
+      tableInfo.innerHTML = `Mostrando <span class="kbd">${rows.length}</span> registros · Colunas: <span class="kbd">${keys.length}</span>`;
+      buildHead(keys); applySort(); buildBody();
+    }
+
+    function filterRowsByTerm(arr, term){
+      const t = term.toLowerCase();
+      return arr.filter(obj => Object.entries(obj||{}).some(([k,v])=> String(k).toLowerCase().includes(t) || String(v).toLowerCase().includes(t)) );
+    }
+
+    function switchTab(which){
+      [tabTree, tabRaw, tabTable, tabMap].forEach(btn=> btn && btn.classList.remove('active'));
+      treePanel.classList.add('hidden'); rawPanel.classList.add('hidden'); tablePanel.classList.add('hidden'); mapPanel.classList.add('hidden');
+      if (which === 'tree'){ tabTree.classList.add('active'); treePanel.classList.remove('hidden'); }
+      else if (which === 'raw'){ tabRaw.classList.add('active'); rawPanel.classList.remove('hidden'); }
+      else if (which === 'table'){ tabTable.classList.add('active'); tablePanel.classList.remove('hidden'); }
+      else if (which === 'map'){ tabMap.classList.add('active'); mapPanel.classList.remove('hidden'); }
+    }
+    // --------- Graph (horizontal tree) ---------
+    const NODE_W = 200, NODE_H = 64, H_GAP = 80, V_GAP = 18;
+
+    function summarize(val){
+      if (val===null) return 'null';
+      if (Array.isArray(val)) return `[${val.length}]`;
+      const t = typeof val;
+      if (t==='object') return '{...}';
+      if (t==='string') return '"'+(val.length>18? val.slice(0,18)+'…' : val)+'"';
+      return String(val);
+    }
+
+    function toTree(node, key='root'){ // convert JSON to collapsible tree structure
+      const t = typeof node;
+      const base = { key, value: node, children: [], collapsed: false };
+      if (node && t==='object'){
+        if (Array.isArray(node)){
+          // compact large arrays: cap preview to 20 items
+          const cap = Math.min(20, node.length);
+          for (let i=0;i<cap;i++) base.children.push(toTree(node[i], `[${i}]`));
+          if (node.length>cap) base.children.push({ key:`+${node.length-cap} itens`, value:null, children:[], collapsed:true, placeholder:true });
+        } else {
+          for (const [k,v] of Object.entries(node)) base.children.push(toTree(v, k));
+        }
+      }
+      return base;
+    }
+
+    function layoutTree(root){
+      // returns nodes with x,y and edges; horizontal (depth on X)
+      const nodes=[], links=[];
+      let yCursor = 0;
+      function dfs(n, depth){
+        const my = yCursor;
+        let startY = yCursor;
+        if (!n.collapsed && n.children && n.children.length){
+          for (const ch of n.children){ dfs(ch, depth+1); }
+        }
+        if (startY===yCursor) { // leaf
+          yCursor += NODE_H + V_GAP;
+        }
+        const cy = startY===yCursor ? my : (startY + (yCursor - V_GAP - startY)/2);
+        const x = depth*(NODE_W+H_GAP), y = cy;
+        nodes.push({ n, x, y });
+        if (!n.collapsed && n.children){
+          for (const ch of n.children){
+            if (ch.placeholder) continue;
+            const child = nodes.find(nn=> nn.n===ch); // after dfs child already pushed
+            if (child) links.push({ from:{x:x+NODE_W, y:y+NODE_H/2}, to:{x:child.x, y:child.y+NODE_H/2} });
+          }
+        }
+      }
+      function collect(n){ if (!n.collapsed && n.children) for(const c of n.children) collect(c); nodes.push({ n }); }
+      // First pass to push order; then compute positions with a second dfs reading children order
+      nodes.length=0; links.length=0; yCursor=0;
+      (function dfs2(n, depth){
+        const startY = yCursor;
+        let childCenters = [];
+        if (!n.collapsed && n.children && n.children.length){
+          for (const ch of n.children){ dfs2(ch, depth+1); childCenters.push(nodes[nodes.length-1].y + NODE_H/2); }
+        }
+        if (startY===yCursor) yCursor += NODE_H + V_GAP;
+        const cy = childCenters.length? (Math.min(...childCenters)+Math.max(...childCenters))/2 - NODE_H/2 : startY;
+        const x = depth*(NODE_W+H_GAP), y = cy;
+        nodes.push({ n, x, y });
+      })(root,0);
+      // build links after positions known
+      const index = new Map(nodes.map((o,i)=>[o.n,i]));
+      for (const o of nodes){
+        if (!o.n.collapsed && o.n.children){
+          for (const ch of o.n.children){
+            if (ch.placeholder) continue; const ci = index.get(ch); if (ci==null) continue;
+            const child = nodes[ci];
+            links.push({ from:{x:o.x+NODE_W, y:o.y+NODE_H/2}, to:{x:child.x, y:child.y+NODE_H/2} });
+          }
+        }
+      }
+      return { nodes, links };
+    }
+
+    function clearMap(){ edgesLayer.innerHTML=''; nodesLayer.innerHTML=''; }
+
+    function bezierPath(a,b){ // smooth elbow
+      const dx = Math.max(40, (b.x - a.x)/2);
+      return `M ${a.x} ${a.y} C ${a.x+dx} ${a.y}, ${b.x-dx} ${b.y}, ${b.x} ${b.y}`;
+    }
+
+    function drawMap(model){
+      clearMap();
+      const {nodes, links} = layoutTree(model);
+      // edges
+      for (const e of links){
+        const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+        p.setAttribute('class','edge');
+        p.setAttribute('d', bezierPath(e.from, e.to));
+        edgesLayer.appendChild(p);
+      }
+      // nodes
+      for (const o of nodes){
+        const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+        g.setAttribute('class','node');
+        g.setAttribute('transform', `translate(${o.x},${o.y})`);
+        const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+        rect.setAttribute('class','node-rect'); rect.setAttribute('width', NODE_W); rect.setAttribute('height', NODE_H);
+        const title = document.createElementNS('http://www.w3.org/2000/svg','text');
+        title.setAttribute('class','node-title'); title.setAttribute('x', 12); title.setAttribute('y', 20);
+        title.textContent = o.n.key;
+        const sub = document.createElementNS('http://www.w3.org/2000/svg','text');
+        sub.setAttribute('class','node-sub'); sub.setAttribute('x', 12); sub.setAttribute('y', 40);
+        sub.textContent = summarize(o.n.value);
+        g.appendChild(rect); g.appendChild(title); g.appendChild(sub);
+        g.style.cursor = 'pointer';
+        g.addEventListener('click', (ev)=>{ ev.stopPropagation(); if (o.n.placeholder) return; o.n.collapsed = !o.n.collapsed; drawMap(model); });
+        nodesLayer.appendChild(g);
+      }
+      fitToContent();
+    }
+
+    // Pan & Zoom (on group mapViewport)
+    let view = { x:0, y:0, k:1 };
+    function applyView(){ mapViewport.setAttribute('transform', `translate(${view.x},${view.y}) scale(${view.k})`); }
+    function zoomAt(factor, cx, cy){ const k = Math.max(0.2, Math.min(3, view.k * factor)); const dx = cx - (cx - view.x) * (k/view.k); const dy = cy - (cy - view.y) * (k/view.k); view.k = k; view.x = dx; view.y = dy; applyView(); }
+    function fitToContent(){
+      const bbox = mapViewport.getBBox();
+      const pad = 40; const W = mapSvg.clientWidth, H = mapSvg.clientHeight;
+      const kx = (W - pad*2)/Math.max(1,bbox.width); const ky = (H - pad*2)/Math.max(1,bbox.height);
+      view.k = Math.max(0.2, Math.min(1.6, Math.min(kx,ky)));
+      view.x = pad - bbox.x * view.k; view.y = pad - bbox.y * view.k; applyView();
+    }
+
+    let isPanning=false, start={x:0,y:0}, view0={x:0,y:0};
+    mapSvg.addEventListener('mousedown', (e)=>{ isPanning=true; start={x:e.clientX,y:e.clientY}; view0={...view}; });
+    window.addEventListener('mousemove', (e)=>{ if(!isPanning) return; view.x = view0.x + (e.clientX-start.x); view.y = view0.y + (e.clientY-start.y); applyView(); });
+    window.addEventListener('mouseup', ()=> isPanning=false);
+    mapSvg.addEventListener('wheel', (e)=>{ e.preventDefault(); const rect = mapSvg.getBoundingClientRect(); zoomAt(Math.pow(0.98, e.deltaY), e.clientX-rect.left, e.clientY-rect.top); }, { passive:false });
+
+    fitBtn.addEventListener('click', fitToContent);
+    zoomInBtn.addEventListener('click', ()=> zoomAt(1.2, mapSvg.clientWidth/2, mapSvg.clientHeight/2));
+    zoomOutBtn.addEventListener('click', ()=> zoomAt(1/1.2, mapSvg.clientWidth/2, mapSvg.clientHeight/2));
+    resetBtn.addEventListener('click', ()=>{ view={x:0,y:0,k:1}; applyView(); fitToContent(); });
+
+    let mapModel = null;
+    function ensureMap(){ if (!mapModel) mapModel = toTree(data, 'root'); drawMap(mapModel); }
+
+    // --------- Tree Rendering (no external deps) ---------
+    function valSpan(v){ const t = typeof v; if (v === null) return `<span class="null">null</span>`; if (t==='string') return `<span class="string">"${escapeHtml(v)}"</span>`; if (t==='number') return `<span class="number">${v}</span>`; if (t==='boolean') return `<span class="boolean">${v}</span>`; return `<span class="type">${escapeHtml(String(v))}</span>`; }
+
+    function renderNode(key, value){
+      const keyHtml = key!==null ? `<span class="key">"${escapeHtml(key)}"</span>: ` : '';
+      if (Array.isArray(value)){
+        const items = value.map((v,i)=> renderNode(String(i), v)).join('');
+        return `<details open><summary>${keyHtml}<span class="type">[Array(${value.length})]</span></summary>${items}</details>`;
+      } else if (value && typeof value === 'object'){
+        const items = Object.entries(value).map(([k,v])=> `<div class="pair">${renderNode(k, v)}</div>`).join('');
+        return `<details open><summary>${keyHtml}<span class="type">{Object}</span></summary>${items}</details>`;
+      }
+      return `<div class="pair">${keyHtml}${valSpan(value)}</div>`;
+    }
+
+    function mountTree(d, expand){
+      container.innerHTML = renderNode(null, d);
+      // toggle all
+      container.querySelectorAll('details').forEach(dt => dt.open = !!expand);
+    }
+
+    function expandAll(){ container.querySelectorAll('details').forEach(d=> d.open=true); }
+    function collapseAll(){ container.querySelectorAll('details').forEach(d=> d.open=false); }
+
+    function applySearch(term){
+      // Table view search: use current collection when available
+      if (tabTable.classList.contains('active')){
+        const base = (currentCollection >= 0 && collections[currentCollection]) ? collections[currentCollection].arr : (isArrayOfObjects(data) ? data : []);
+        if (!term){ renderTable(base); setStatus('Pronto'); return; }
+        const filtered = filterRowsByTerm(base, term);
+        renderTable(filtered);
+        setStatus(`Filtrado (${filtered.length})`);
+        return;
+      }
+      setStatus('Filtrando…');
+      try {
+        const filtered = filterJSONByTerm(data, term);
+        if (filterOnly.checked){
+          const out = filtered ?? {};
+          mountTree(out, true);
+          rawPre.textContent = JSON.stringify(out, null, 2);
+          updateMeta(out);
+          setStatus('Filtrado');
+        } else {
+          // Sem filtro estrutural, só expande e deixa o usuário procurar no Raw
+          mountTree(data, true);
+          rawPre.textContent = JSON.stringify(data, null, 2);
+          updateMeta(data);
+          setStatus('Resultados no Raw (use Ctrl+F)');
+        }
+      } catch(e){ setStatus('Busca indisponível para este formato'); }
+    }
+    // --------- Collections Discovery and Sidebar ---------
+    function findCollections(node, path){
+      if (isArrayOfObjects(node)){
+        collections.push({ path, arr: node });
+      }
+      if (Array.isArray(node)){
+        node.forEach((item, idx)=> findCollections(item, `${path}[${idx}]`));
+      } else if (node && typeof node === 'object'){
+        for (const [k,v] of Object.entries(node)){
+          findCollections(v, path ? `${path}.${k}` : k);
+        }
+      }
+    }
+
+    function shortPath(p){
+      if (!p) return 'raiz';
+      // encurta paths longos para exibição
+      return p.replace(/^root\.?/, '').replace(/\.(\d+)/g,'[$1]') || 'raiz';
+    }
+
+    function buildCollectionsUI(){
+      if (!collections.length){ sidePanel.style.display = 'none'; tabTable.style.display = isArrayOfObjects(data) ? 'inline-flex' : 'none'; return; }
+      sidePanel.style.display = 'block';
+      tabTable.style.display = 'inline-flex';
+      collList.innerHTML = collections.map((c,i)=> `
+        <li data-i="${i}" class="${i===currentCollection?'active':''}">
+          <span>${escapeHtml(shortPath(c.path))}</span>
+          <span class="muted-sm">${c.arr.length}</span>
+        </li>
+      `).join('');
+      collList.querySelectorAll('li').forEach(li=>{
+        li.addEventListener('click', ()=> selectCollection(parseInt(li.dataset.i)));
+      });
+      if (currentCollection < 0){ selectCollection(0); }
+    }
+
+    function selectCollection(i){
+      currentCollection = i;
+      collList.querySelectorAll('li').forEach((li,idx)=> li.classList.toggle('active', idx===i));
+      const c = collections[i];
+      renderTable(c.arr);
+      tableInfo.innerHTML = `Coleção: <span class="kbd">${escapeHtml(shortPath(c.path))}</span> · Registros: <span class="kbd">${c.arr.length}</span> · Colunas: <span class="kbd">${tableState.keys.length}</span>`;
+      switchTab('table');
+      setStatus('Coleção carregada');
+    }
+
+    function filterJSONByTerm(node, term){
+      const t = term.toLowerCase();
+      if (node==null) return null;
+      if (typeof node !== 'object'){
+        const s = String(node).toLowerCase();
+        return s.includes(t) ? node : null;
+      }
+      if (Array.isArray(node)){
+        const res = node.map(ch=> filterJSONByTerm(ch, term)).filter(x=> x!==null);
+        return res.length? res : null;
+      }
+      const out = {}; let matched = false;
+      for (const [k,v] of Object.entries(node)){
+        const keyMatch = k.toLowerCase().includes(t);
+        const fv = filterJSONByTerm(v, term);
+        if (keyMatch || fv!==null){ out[k] = fv===null ? v : fv; matched = true; }
+      }
+      return matched ? out : null;
+    }
+
+    // --------- Listeners ---------
+    expandBtn.addEventListener('click', ()=> expandAll());
+    collapseBtn.addEventListener('click', ()=> collapseAll());
+    copyBtn.addEventListener('click', ()=> navigator.clipboard.writeText(JSON.stringify(data, null, 2)).then(()=> setStatus('Copiado!')).catch(()=> setStatus('Falha ao copiar')));
+    downloadBtn.addEventListener('click', downloadJSON);
+    csvBtn.addEventListener('click', downloadCSV);
+    filterOnly.addEventListener('change', ()=> applySearch(q.value.trim()));
+    darkBtn.addEventListener('click', ()=>{ const on = !document.body.classList.contains('dark'); document.body.classList.toggle('dark', on); localStorage.setItem('viewer.dark', on ? '1' : '0'); });
+    tabTree.addEventListener('click', ()=> switchTab('tree'));
+    tabRaw.addEventListener('click', ()=> switchTab('raw'));
+    tabTable.addEventListener('click', ()=>{
+      if (currentCollection >= 0 && collections[currentCollection]){
+        selectCollection(currentCollection);
+      } else if (isArrayOfObjects(data)){
+        renderTable(data); switchTab('table');
+      }
+    });
+    tabMap.addEventListener('click', ()=>{ ensureMap(); switchTab('map'); });
+    prevPage.addEventListener('click', ()=>{ if (tableState.page>1){ tableState.page--; buildBody(); }});
+    nextPage.addEventListener('click', ()=>{ const totalPages = Math.max(1, Math.ceil(tableState.rows.length / tableState.perPage)); if (tableState.page<totalPages){ tableState.page++; buildBody(); }});
+    q.addEventListener('input', (e)=> applySearch(e.target.value.trim()));
+
+    // --------- Boot ---------
+    (async function init(){
+      if (localStorage.getItem('viewer.dark') === '1') document.body.classList.add('dark');
+      await ensureData();
+      if (data === undefined){ rawPre.textContent = 'Nenhum JSON carregado.'; return; }
+      updateMeta(data);
+      // Descobre coleções (listas de objetos) em qualquer nível do JSON
+      collections = [];
+      findCollections(data, 'root');
+      buildCollectionsUI();
+
+      // Se houver coleção, seleciona a primeira; senão usa árvore (ou tabela no root)
+      if (collections.length){
+        selectCollection(0);
+      } else if (isArrayOfObjects(data)){
+        renderTable(data);
+        switchTab('table');
+      } else {
+        mountTree(data, true);
+        switchTab('tree');
+      }
+      rawPre.textContent = JSON.stringify(data, null, 2);
+      setStatus('Pronto');
+    })();
+  </script>
+</body>
+</html>

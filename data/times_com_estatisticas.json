@@ -1,0 +1,1134 @@
+[
+    {
+        "Posicao": "1",
+        "Time": "Flamengo",
+        "Link": "https://www.sofascore.com/team/football/flamengo/5981",
+        "J": "21",
+        "V": "14",
+        "E": "5",
+        "D": "2",
+        "SG": "+35",
+        "Gols": "45:10",
+        "Ultimos_5": "D W W W D",
+        "Pts": "47",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "2.1",
+                "Penalty goals": "3/4",
+                "Free kick goals": "0/10",
+                "Goals from inside the box": "36/203",
+                "Goals from outside the box": "9/114",
+                "Left-footed goals": "14",
+                "Right-footed goals": "23",
+                "Headed goals": "8",
+                "Big chances per game": "2.5",
+                "Big chances missed per game": "1.2",
+                "Total shots per game": "15.1",
+                "Shots on target per game": "6",
+                "Shots off target per game": "4.9",
+                "Blocked shots per game": "4.2",
+                "Succ. dribbles per game": "9.1",
+                "Corners per game": "6.7",
+                "Free kicks per game": "11.8",
+                "Hit woodwork": "9",
+                "Counter attacks": "12"
+            },
+            "Passes": {
+                "Ball possession": "62.3%",
+                "Accurate passes": "515 (89.1%)",
+                "Acc. own half": "241 (93.9%)",
+                "Acc. opposition half": "278 (81.7%)",
+                "Acc. long balls": "20.7 (62%)",
+                "Acc. crosses": "4.3 (22.2%)"
+            },
+            "Defending": {
+                "Clean sheets": "12",
+                "Goals conceded per game": "0.5",
+                "Tackles per game": "15.3",
+                "Interceptions per game": "7",
+                "Clearances per game": "16.3",
+                "Saves per game": "2.3",
+                "Balls recovered per game": "46.8",
+                "Errors leading to shot": "12",
+                "Errors leading to goal": "1",
+                "Penalties committed": "3",
+                "Penalty goals conceded": "1",
+                "Clearance off line": "2",
+                "Last man tackle": "2"
+            },
+            "Other": {
+                "Duels won per game": "47.4 (49.2%)",
+                "Ground duels won": "35.8 (48.5%)",
+                "Aerial duels won": "11.6 (51.8%)",
+                "Possession lost per game": "115.3",
+                "Throw-ins per game": "16.5",
+                "Goal kicks per game": "4.8",
+                "Offsides per game": "1.3",
+                "Fouls per game": "13.9",
+                "Yellow cards per game": "1.7",
+                "Red cards": "1"
+            }
+        }
+    },
+    {
+        "Posicao": "2",
+        "Time": "Cruzeiro",
+        "Link": "https://www.sofascore.com/team/football/cruzeiro/1954",
+        "J": "22",
+        "V": "13",
+        "E": "5",
+        "D": "4",
+        "SG": "+20",
+        "Gols": "35:15",
+        "Ultimos_5": "W L D W W",
+        "Pts": "44",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "1.8",
+                "Penalty goals": "0"
+            },
+            "Defending": {
+                "Clean sheets": "5",
+                "Goals conceded per game": "0"
+            },
+            "Other": {
+                "Yellow cards per game": "2.8",
+                "Red cards": "0"
+            }
+        }
+    },
+    {
+        "Posicao": "3",
+        "Time": "Palmeiras",
+        "Link": "https://www.sofascore.com/team/football/palmeiras/1963",
+        "J": "20",
+        "V": "13",
+        "E": "4",
+        "D": "3",
+        "SG": "+12",
+        "Gols": "28:16",
+        "Ultimos_5": "D W W W D",
+        "Pts": "43",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "1.4",
+                "Penalty goals": "5/6",
+                "Free kick goals": "0/11",
+                "Goals from inside the box": "25/153",
+                "Goals from outside the box": "2/123",
+                "Left-footed goals": "17",
+                "Right-footed goals": "4",
+                "Headed goals": "5",
+                "Big chances per game": "2.1",
+                "Big chances missed per game": "1.3",
+                "Total shots per game": "13.8",
+                "Shots on target per game": "4.3",
+                "Shots off target per game": "6",
+                "Blocked shots per game": "3.6",
+                "Succ. dribbles per game": "7.7",
+                "Corners per game": "5.7",
+                "Free kicks per game": "14.7",
+                "Hit woodwork": "2",
+                "Counter attacks": "30"
+            },
+            "Passes": {
+                "Ball possession": "51.3%",
+                "Accurate passes": "333 (83.2%)",
+                "Acc. own half": "164 (91.9%)",
+                "Acc. opposition half": "174 (71.9%)",
+                "Acc. long balls": "22.1 (56.2%)",
+                "Acc. crosses": "5.4 (26.4%)"
+            },
+            "Defending": {
+                "Clean sheets": "8",
+                "Goals conceded per game": "0.8",
+                "Tackles per game": "18.4",
+                "Interceptions per game": "7.8",
+                "Clearances per game": "22.2",
+                "Saves per game": "2.2",
+                "Balls recovered per game": "47.8",
+                "Errors leading to shot": "8",
+                "Errors leading to goal": "0",
+                "Penalties committed": "3",
+                "Penalty goals conceded": "2",
+                "Clearance off line": "2",
+                "Last man tackle": "1"
+            },
+            "Other": {
+                "Duels won per game": "54 (49.1%)",
+                "Ground duels won": "40.3 (49.5%)",
+                "Aerial duels won": "13.7 (48%)",
+                "Possession lost per game": "123.6",
+                "Throw-ins per game": "20.1",
+                "Goal kicks per game": "6.5",
+                "Offsides per game": "2",
+                "Fouls per game": "14.5",
+                "Yellow cards per game": "2",
+                "Red cards": "1"
+            }
+        }
+    },
+    {
+        "Posicao": "4",
+        "Time": "Bahia",
+        "Link": "https://www.sofascore.com/team/football/bahia/1955",
+        "J": "20",
+        "V": "10",
+        "E": "6",
+        "D": "4",
+        "SG": "+6",
+        "Gols": "28:22",
+        "Ultimos_5": "D D W W L",
+        "Pts": "36",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "1.8",
+                "Penalty goals": "1"
+            },
+            "Defending": {
+                "Clean sheets": "4",
+                "Goals conceded per game": "0.4"
+            },
+            "Other": {
+                "Yellow cards per game": "1.6",
+                "Red cards": "0"
+            }
+        }
+    },
+    {
+        "Posicao": "5",
+        "Time": "Botafogo",
+        "Link": "https://www.sofascore.com/team/football/botafogo/1958",
+        "J": "20",
+        "V": "10",
+        "E": "5",
+        "D": "5",
+        "SG": "+17",
+        "Gols": "30:13",
+        "Ultimos_5": "L W L W W",
+        "Pts": "35",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "1.6",
+                "Penalty goals": "2"
+            },
+            "Defending": {
+                "Clean sheets": "3",
+                "Goals conceded per game": "0.4"
+            },
+            "Other": {
+                "Yellow cards per game": "2.8",
+                "Red cards": "0"
+            }
+        }
+    },
+    {
+        "Posicao": "6",
+        "Time": "Mirassol",
+        "Link": "https://www.sofascore.com/team/football/mirassol/21982",
+        "J": "20",
+        "V": "9",
+        "E": "8",
+        "D": "3",
+        "SG": "+15",
+        "Gols": "35:20",
+        "Ultimos_5": "W L D W W",
+        "Pts": "35",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "1.8",
+                "Penalty goals": "4/5",
+                "Free kick goals": "1/7",
+                "Goals from inside the box": "29/157",
+                "Goals from outside the box": "4/103",
+                "Left-footed goals": "14",
+                "Right-footed goals": "17",
+                "Headed goals": "2",
+                "Big chances per game": "2.4",
+                "Big chances missed per game": "1.3",
+                "Total shots per game": "13",
+                "Shots on target per game": "4.8",
+                "Shots off target per game": "4.2",
+                "Blocked shots per game": "4.1",
+                "Succ. dribbles per game": "6.7",
+                "Corners per game": "5",
+                "Free kicks per game": "13.2",
+                "Hit woodwork": "6",
+                "Counter attacks": "10"
+            },
+            "Passes": {
+                "Ball possession": "46.7%",
+                "Accurate passes": "324 (82.6%)",
+                "Acc. own half": "181 (90.2%)",
+                "Acc. opposition half": "147 (70.2%)",
+                "Acc. long balls": "15 (51.1%)",
+                "Acc. crosses": "5 (26.4%)"
+            },
+            "Defending": {
+                "Clean sheets": "5",
+                "Goals conceded per game": "1",
+                "Tackles per game": "15.8",
+                "Interceptions per game": "8.5",
+                "Clearances per game": "29.2",
+                "Saves per game": "4",
+                "Balls recovered per game": "46.4",
+                "Errors leading to shot": "10",
+                "Errors leading to goal": "1",
+                "Penalties committed": "3",
+                "Penalty goals conceded": "1",
+                "Clearance off line": "0",
+                "Last man tackle": "0"
+            },
+            "Other": {
+                "Duels won per game": "48.9 (48.5%)",
+                "Ground duels won": "35.1 (47.6%)",
+                "Aerial duels won": "13.8 (51.1%)",
+                "Possession lost per game": "123",
+                "Throw-ins per game": "19.9",
+                "Goal kicks per game": "7.9",
+                "Offsides per game": "1.7",
+                "Fouls per game": "12.9",
+                "Yellow cards per game": "2.4",
+                "Red cards": "1"
+            }
+        }
+    },
+    {
+        "Posicao": "7",
+        "Time": "São Paulo",
+        "Link": "https://www.sofascore.com/team/football/sao-paulo/1981",
+        "J": "22",
+        "V": "8",
+        "E": "8",
+        "D": "6",
+        "SG": "+3",
+        "Gols": "26:23",
+        "Ultimos_5": "W W D W L",
+        "Pts": "32",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "1.2",
+                "Penalty goals": "2/5",
+                "Free kick goals": "0/8",
+                "Goals from inside the box": "24/173",
+                "Goals from outside the box": "2/113",
+                "Left-footed goals": "11",
+                "Right-footed goals": "6",
+                "Headed goals": "9",
+                "Big chances per game": "2",
+                "Big chances missed per game": "1.1",
+                "Total shots per game": "13",
+                "Shots on target per game": "3.9",
+                "Shots off target per game": "4.9",
+                "Blocked shots per game": "4.2",
+                "Succ. dribbles per game": "7.2",
+                "Corners per game": "5",
+                "Free kicks per game": "13.1",
+                "Hit woodwork": "4",
+                "Counter attacks": "19"
+            },
+            "Passes": {
+                "Ball possession": "51.6%",
+                "Accurate passes": "372 (84.6%)",
+                "Acc. own half": "196 (90.8%)",
+                "Acc. opposition half": "180 (74.6%)",
+                "Acc. long balls": "18.6 (51.4%)",
+                "Acc. crosses": "4.7 (25.8%)"
+            },
+            "Defending": {
+                "Clean sheets": "7",
+                "Goals conceded per game": "1",
+                "Tackles per game": "17.6",
+                "Interceptions per game": "9",
+                "Clearances per game": "25.8",
+                "Saves per game": "2.7",
+                "Balls recovered per game": "45.2",
+                "Errors leading to shot": "9",
+                "Errors leading to goal": "4",
+                "Penalties committed": "4",
+                "Penalty goals conceded": "4",
+                "Clearance off line": "0",
+                "Last man tackle": "4"
+            },
+            "Other": {
+                "Duels won per game": "51.7 (50.4%)",
+                "Ground duels won": "37.5 (49.9%)",
+                "Aerial duels won": "14.2 (51.7%)",
+                "Possession lost per game": "116.6",
+                "Throw-ins per game": "20.1",
+                "Goal kicks per game": "6.7",
+                "Offsides per game": "1",
+                "Fouls per game": "15",
+                "Yellow cards per game": "2.8",
+                "Red cards": "1"
+            }
+        }
+    },
+    {
+        "Posicao": "8",
+        "Time": "RB Bragantino",
+        "Link": "https://www.sofascore.com/team/football/red-bull-bragantino/1999",
+        "J": "22",
+        "V": "9",
+        "E": "3",
+        "D": "10",
+        "SG": "-5",
+        "Gols": "27:32",
+        "Ultimos_5": "L L L W L",
+        "Pts": "30",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "1.2",
+                "Penalty goals": "1/1",
+                "Free kick goals": "1/15",
+                "Goals from inside the box": "23/159",
+                "Goals from outside the box": "4/105",
+                "Left-footed goals": "7",
+                "Right-footed goals": "17",
+                "Headed goals": "3",
+                "Big chances per game": "1.9",
+                "Big chances missed per game": "1.1",
+                "Total shots per game": "12",
+                "Shots on target per game": "4.2",
+                "Shots off target per game": "4.7",
+                "Blocked shots per game": "3.1",
+                "Succ. dribbles per game": "9.1",
+                "Corners per game": "4.8",
+                "Free kicks per game": "13.6",
+                "Hit woodwork": "5",
+                "Counter attacks": "18"
+            },
+            "Passes": {
+                "Ball possession": "47.5%",
+                "Accurate passes": "336 (82.8%)",
+                "Acc. own half": "185 (89.7%)",
+                "Acc. opposition half": "156 (71.7%)",
+                "Acc. long balls": "20.4 (54.3%)",
+                "Acc. crosses": "4.4 (26.3%)"
+            },
+            "Defending": {
+                "Clean sheets": "6",
+                "Goals conceded per game": "1.5",
+                "Tackles per game": "15.7",
+                "Interceptions per game": "8.4",
+                "Clearances per game": "27",
+                "Saves per game": "3.4",
+                "Balls recovered per game": "47.5",
+                "Errors leading to shot": "6",
+                "Errors leading to goal": "2",
+                "Penalties committed": "1",
+                "Penalty goals conceded": "1",
+                "Clearance off line": "4",
+                "Last man tackle": "3"
+            },
+            "Other": {
+                "Duels won per game": "51.5 (50.5%)",
+                "Ground duels won": "37.9 (49.8%)",
+                "Aerial duels won": "13.6 (52.5%)",
+                "Possession lost per game": "119.2",
+                "Throw-ins per game": "18.7",
+                "Goal kicks per game": "8.6",
+                "Offsides per game": "1.3",
+                "Fouls per game": "12.9",
+                "Yellow cards per game": "2.6",
+                "Red cards": "3"
+            }
+        }
+    },
+    {
+        "Posicao": "9",
+        "Time": "Fluminense",
+        "Link": "https://www.sofascore.com/team/football/fluminense/1961",
+        "J": "20",
+        "V": "8",
+        "E": "4",
+        "D": "8",
+        "SG": "-3",
+        "Gols": "25:28",
+        "Ultimos_5": "W D W L D",
+        "Pts": "28",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "2.6",
+                "Penalty goals": "0"
+            },
+            "Defending": {
+                "Clean sheets": "2",
+                "Goals conceded per game": "0.7"
+            },
+            "Other": {
+                "Yellow cards per game": "1.6",
+                "Red cards": "0"
+            }
+        }
+    },
+    {
+        "Posicao": "10",
+        "Time": "Internacional",
+        "Link": "https://www.sofascore.com/team/football/internacional/1966",
+        "J": "21",
+        "V": "7",
+        "E": "6",
+        "D": "8",
+        "SG": "-4",
+        "Gols": "25:29",
+        "Ultimos_5": "L W L L W",
+        "Pts": "27",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "1.2",
+                "Penalty goals": "5/5",
+                "Free kick goals": "0/13",
+                "Goals from inside the box": "25/172",
+                "Goals from outside the box": "0/123",
+                "Left-footed goals": "9",
+                "Right-footed goals": "13",
+                "Headed goals": "3",
+                "Big chances per game": "2.3",
+                "Big chances missed per game": "1.4",
+                "Total shots per game": "14",
+                "Shots on target per game": "4.9",
+                "Shots off target per game": "4.9",
+                "Blocked shots per game": "4.3",
+                "Succ. dribbles per game": "8.4",
+                "Corners per game": "5.6",
+                "Free kicks per game": "11",
+                "Hit woodwork": "12",
+                "Counter attacks": "15"
+            },
+            "Passes": {
+                "Ball possession": "52.4%",
+                "Accurate passes": "392 (84.8%)",
+                "Acc. own half": "193 (92.1%)",
+                "Acc. opposition half": "204 (74.9%)",
+                "Acc. long balls": "19.6 (57.4%)",
+                "Acc. crosses": "5 (25.5%)"
+            },
+            "Defending": {
+                "Clean sheets": "4",
+                "Goals conceded per game": "1.4",
+                "Tackles per game": "18.5",
+                "Interceptions per game": "8.4",
+                "Clearances per game": "23.6",
+                "Saves per game": "2.6",
+                "Balls recovered per game": "47.8",
+                "Errors leading to shot": "8",
+                "Errors leading to goal": "4",
+                "Penalties committed": "1",
+                "Penalty goals conceded": "1",
+                "Clearance off line": "3",
+                "Last man tackle": "4"
+            },
+            "Other": {
+                "Duels won per game": "51 (48.1%)",
+                "Ground duels won": "37.7 (48.5%)",
+                "Aerial duels won": "13.4 (47.1%)",
+                "Possession lost per game": "124.9",
+                "Throw-ins per game": "21.6",
+                "Goal kicks per game": "6.3",
+                "Offsides per game": "1.7",
+                "Fouls per game": "14.1",
+                "Yellow cards per game": "1.9",
+                "Red cards": "3"
+            }
+        }
+    },
+    {
+        "Posicao": "11",
+        "Time": "Ceará",
+        "Link": "https://www.sofascore.com/team/football/ceara/2001",
+        "J": "21",
+        "V": "7",
+        "E": "5",
+        "D": "9",
+        "SG": "-1",
+        "Gols": "19:20",
+        "Ultimos_5": "D L W D L",
+        "Pts": "26",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "0.9",
+                "Penalty goals": "1/1",
+                "Free kick goals": "0/11",
+                "Goals from inside the box": "17/147",
+                "Goals from outside the box": "2/99",
+                "Left-footed goals": "3",
+                "Right-footed goals": "10",
+                "Headed goals": "6",
+                "Big chances per game": "1.4",
+                "Big chances missed per game": "0.8",
+                "Total shots per game": "11.7",
+                "Shots on target per game": "4",
+                "Shots off target per game": "5.2",
+                "Blocked shots per game": "2.5",
+                "Succ. dribbles per game": "5.8",
+                "Corners per game": "4.1",
+                "Free kicks per game": "14",
+                "Hit woodwork": "6",
+                "Counter attacks": "31"
+            },
+            "Passes": {
+                "Ball possession": "42%",
+                "Accurate passes": "260 (78.7%)",
+                "Acc. own half": "139 (88.7%)",
+                "Acc. opposition half": "126 (65.3%)",
+                "Acc. long balls": "16.1 (48.2%)",
+                "Acc. crosses": "5.2 (26.3%)"
+            },
+            "Defending": {
+                "Clean sheets": "7",
+                "Goals conceded per game": "1",
+                "Tackles per game": "16.8",
+                "Interceptions per game": "6.9",
+                "Clearances per game": "28.8",
+                "Saves per game": "2.7",
+                "Balls recovered per game": "45.1",
+                "Errors leading to shot": "12",
+                "Errors leading to goal": "4",
+                "Penalties committed": "3",
+                "Penalty goals conceded": "3",
+                "Clearance off line": "0",
+                "Last man tackle": "4"
+            },
+            "Other": {
+                "Duels won per game": "51.9 (50.4%)",
+                "Ground duels won": "36 (51.2%)",
+                "Aerial duels won": "15.8 (48.8%)",
+                "Possession lost per game": "123.6",
+                "Throw-ins per game": "19",
+                "Goal kicks per game": "8.4",
+                "Offsides per game": "2.4",
+                "Fouls per game": "14",
+                "Yellow cards per game": "2.2",
+                "Red cards": "0"
+            }
+        }
+    },
+    {
+        "Posicao": "12",
+        "Time": "Corinthians",
+        "Link": "https://www.sofascore.com/team/football/corinthians/1957",
+        "J": "22",
+        "V": "6",
+        "E": "8",
+        "D": "8",
+        "SG": "-5",
+        "Gols": "23:28",
+        "Ultimos_5": "D L L W D",
+        "Pts": "26",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "1.2",
+                "Penalty goals": "0"
+            },
+            "Defending": {
+                "Clean sheets": "5",
+                "Goals conceded per game": "0"
+            },
+            "Other": {
+                "Yellow cards per game": "2.6",
+                "Red cards": "0"
+            }
+        }
+    },
+    {
+        "Posicao": "13",
+        "Time": "Grêmio",
+        "Link": "https://www.sofascore.com/team/football/gremio/5926",
+        "J": "21",
+        "V": "6",
+        "E": "7",
+        "D": "8",
+        "SG": "-6",
+        "Gols": "20:26",
+        "Ultimos_5": "L L W D D",
+        "Pts": "25",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "1",
+                "Penalty goals": "5/5",
+                "Free kick goals": "0/7",
+                "Goals from inside the box": "18/128",
+                "Goals from outside the box": "1/96",
+                "Left-footed goals": "2",
+                "Right-footed goals": "14",
+                "Headed goals": "3",
+                "Big chances per game": "2",
+                "Big chances missed per game": "1.3",
+                "Total shots per game": "10.7",
+                "Shots on target per game": "3.9",
+                "Shots off target per game": "4.3",
+                "Blocked shots per game": "2.5",
+                "Succ. dribbles per game": "8.3",
+                "Corners per game": "3.7",
+                "Free kicks per game": "14.2",
+                "Hit woodwork": "7",
+                "Counter attacks": "24"
+            },
+            "Passes": {
+                "Ball possession": "43.9%",
+                "Accurate passes": "290 (80.3%)",
+                "Acc. own half": "158 (88.9%)",
+                "Acc. opposition half": "136 (68.5%)",
+                "Acc. long balls": "14.6 (43.8%)",
+                "Acc. crosses": "3.8 (25.6%)"
+            },
+            "Defending": {
+                "Clean sheets": "4",
+                "Goals conceded per game": "1.2",
+                "Tackles per game": "18.5",
+                "Interceptions per game": "9",
+                "Clearances per game": "30.4",
+                "Saves per game": "3",
+                "Balls recovered per game": "44.2",
+                "Errors leading to shot": "7",
+                "Errors leading to goal": "2",
+                "Penalties committed": "5",
+                "Penalty goals conceded": "4",
+                "Clearance off line": "1",
+                "Last man tackle": "6"
+            },
+            "Other": {
+                "Duels won per game": "56.1 (52%)",
+                "Ground duels won": "40.8 (51.5%)",
+                "Aerial duels won": "15.3 (53.4%)",
+                "Possession lost per game": "122.4",
+                "Throw-ins per game": "19.1",
+                "Goal kicks per game": "8.4",
+                "Offsides per game": "0.9",
+                "Fouls per game": "14.2",
+                "Yellow cards per game": "2.8",
+                "Red cards": "3"
+            }
+        }
+    },
+    {
+        "Posicao": "14",
+        "Time": "Atlético-MG",
+        "Link": "https://www.sofascore.com/team/football/atletico-mineiro/1977",
+        "J": "20",
+        "V": "6",
+        "E": "6",
+        "D": "8",
+        "SG": "-4",
+        "Gols": "20:24",
+        "Ultimos_5": "W D L L L",
+        "Pts": "24",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "1.9",
+                "Penalty goals": "1"
+            },
+            "Defending": {
+                "Clean sheets": "3",
+                "Goals conceded per game": "0.9"
+            },
+            "Other": {
+                "Yellow cards per game": "1.7",
+                "Red cards": "0"
+            }
+        }
+    },
+    {
+        "Posicao": "15",
+        "Time": "Vasco",
+        "Link": "https://www.sofascore.com/team/football/vasco-da-gama/1974",
+        "J": "21",
+        "V": "6",
+        "E": "4",
+        "D": "11",
+        "SG": "-1",
+        "Gols": "30:31",
+        "Ultimos_5": "D W L L W",
+        "Pts": "22",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "1.7",
+                "Penalty goals": "2"
+            },
+            "Defending": {
+                "Clean sheets": "3",
+                "Goals conceded per game": "0.6"
+            },
+            "Other": {
+                "Yellow cards per game": "1.7",
+                "Red cards": "1"
+            }
+        }
+    },
+    {
+        "Posicao": "16",
+        "Time": "Santos",
+        "Link": "https://www.sofascore.com/team/football/santos/1968",
+        "J": "21",
+        "V": "6",
+        "E": "4",
+        "D": "11",
+        "SG": "-11",
+        "Gols": "20:31",
+        "Ultimos_5": "W W L L D",
+        "Pts": "22",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "1",
+                "Penalty goals": "2/2",
+                "Free kick goals": "0/13",
+                "Goals from inside the box": "18/147",
+                "Goals from outside the box": "1/99",
+                "Left-footed goals": "8",
+                "Right-footed goals": "10",
+                "Headed goals": "1",
+                "Big chances per game": "1.7",
+                "Big chances missed per game": "0.9",
+                "Total shots per game": "11.7",
+                "Shots on target per game": "3.1",
+                "Shots off target per game": "5.2",
+                "Blocked shots per game": "3.4",
+                "Succ. dribbles per game": "7.6",
+                "Corners per game": "4.2",
+                "Free kicks per game": "14.5",
+                "Hit woodwork": "7",
+                "Counter attacks": "28"
+            },
+            "Passes": {
+                "Ball possession": "48%",
+                "Accurate passes": "323 (83.2%)",
+                "Acc. own half": "169 (89.4%)",
+                "Acc. opposition half": "159 (73.2%)",
+                "Acc. long balls": "15.5 (49.6%)",
+                "Acc. crosses": "4.5 (25.5%)"
+            },
+            "Defending": {
+                "Clean sheets": "5",
+                "Goals conceded per game": "1.5",
+                "Tackles per game": "18.3",
+                "Interceptions per game": "8.6",
+                "Clearances per game": "25.3",
+                "Saves per game": "3.7",
+                "Balls recovered per game": "43.4",
+                "Errors leading to shot": "5",
+                "Errors leading to goal": "4",
+                "Penalties committed": "4",
+                "Penalty goals conceded": "4",
+                "Clearance off line": "1",
+                "Last man tackle": "7"
+            },
+            "Other": {
+                "Duels won per game": "54 (52.6%)",
+                "Ground duels won": "40.1 (52%)",
+                "Aerial duels won": "13.9 (54.1%)",
+                "Possession lost per game": "112.6",
+                "Throw-ins per game": "17",
+                "Goal kicks per game": "7.8",
+                "Offsides per game": "2.1",
+                "Fouls per game": "14.4",
+                "Yellow cards per game": "2.6",
+                "Red cards": "3"
+            }
+        }
+    },
+    {
+        "Posicao": "17",
+        "Time": "Vitória",
+        "Link": "https://www.sofascore.com/team/football/vitoria/1962",
+        "J": "22",
+        "V": "4",
+        "E": "10",
+        "D": "8",
+        "SG": "-13",
+        "Gols": "19:32",
+        "Ultimos_5": "D L D L W",
+        "Pts": "22",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "0.9",
+                "Penalty goals": "0",
+                "Free kick goals": "0/5",
+                "Goals from inside the box": "16/149",
+                "Goals from outside the box": "3/119",
+                "Left-footed goals": "6",
+                "Right-footed goals": "8",
+                "Headed goals": "5",
+                "Big chances per game": "1.7",
+                "Big chances missed per game": "1.2",
+                "Total shots per game": "12.2",
+                "Shots on target per game": "4.2",
+                "Shots off target per game": "4.6",
+                "Blocked shots per game": "3.4",
+                "Succ. dribbles per game": "8.1",
+                "Corners per game": "4.5",
+                "Free kicks per game": "13.3",
+                "Hit woodwork": "6",
+                "Counter attacks": "20"
+            },
+            "Passes": {
+                "Ball possession": "42.7%",
+                "Accurate passes": "284 (81.5%)",
+                "Acc. own half": "152 (89.7%)",
+                "Acc. opposition half": "137 (68.7%)",
+                "Acc. long balls": "16 (45.8%)",
+                "Acc. crosses": "4.5 (22.7%)"
+            },
+            "Defending": {
+                "Clean sheets": "5",
+                "Goals conceded per game": "1.5",
+                "Tackles per game": "15.1",
+                "Interceptions per game": "7.9",
+                "Clearances per game": "29.2",
+                "Saves per game": "3.7",
+                "Balls recovered per game": "44.6",
+                "Errors leading to shot": "7",
+                "Errors leading to goal": "4",
+                "Penalties committed": "3",
+                "Penalty goals conceded": "3",
+                "Clearance off line": "2",
+                "Last man tackle": "3"
+            },
+            "Other": {
+                "Duels won per game": "48.6 (49.5%)",
+                "Ground duels won": "36.2 (51.1%)",
+                "Aerial duels won": "12.4 (45.4%)",
+                "Possession lost per game": "117.7",
+                "Throw-ins per game": "18.5",
+                "Goal kicks per game": "8.7",
+                "Offsides per game": "1.8",
+                "Fouls per game": "14.8",
+                "Yellow cards per game": "2.6",
+                "Red cards": "3"
+            }
+        }
+    },
+    {
+        "Posicao": "18",
+        "Time": "Juventude",
+        "Link": "https://www.sofascore.com/team/football/juventude/1980",
+        "J": "21",
+        "V": "6",
+        "E": "3",
+        "D": "12",
+        "SG": "-22",
+        "Gols": "19:41",
+        "Ultimos_5": "W D W L W",
+        "Pts": "21",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "0.9",
+                "Penalty goals": "2/2",
+                "Free kick goals": "0/11",
+                "Goals from inside the box": "16/127",
+                "Goals from outside the box": "3/90",
+                "Left-footed goals": "6",
+                "Right-footed goals": "5",
+                "Headed goals": "8",
+                "Big chances per game": "1",
+                "Big chances missed per game": "0.6",
+                "Total shots per game": "10.3",
+                "Shots on target per game": "3.2",
+                "Shots off target per game": "4.4",
+                "Blocked shots per game": "2.7",
+                "Succ. dribbles per game": "6.7",
+                "Corners per game": "3.5",
+                "Free kicks per game": "14",
+                "Hit woodwork": "6",
+                "Counter attacks": "18"
+            },
+            "Passes": {
+                "Ball possession": "43.4%",
+                "Accurate passes": "285 (81.3%)",
+                "Acc. own half": "170 (89.4%)",
+                "Acc. opposition half": "118 (66.9%)",
+                "Acc. long balls": "17.8 (52.5%)",
+                "Acc. crosses": "3 (19.2%)"
+            },
+            "Defending": {
+                "Clean sheets": "4",
+                "Goals conceded per game": "2",
+                "Tackles per game": "14.9",
+                "Interceptions per game": "8.1",
+                "Clearances per game": "26",
+                "Saves per game": "4.1",
+                "Balls recovered per game": "43",
+                "Errors leading to shot": "15",
+                "Errors leading to goal": "3",
+                "Penalties committed": "6",
+                "Penalty goals conceded": "5",
+                "Clearance off line": "1",
+                "Last man tackle": "4"
+            },
+            "Other": {
+                "Duels won per game": "47.1 (48.1%)",
+                "Ground duels won": "35.5 (48.6%)",
+                "Aerial duels won": "11.6 (46.6%)",
+                "Possession lost per game": "113.3",
+                "Throw-ins per game": "19.9",
+                "Goal kicks per game": "7.7",
+                "Offsides per game": "1.9",
+                "Fouls per game": "14.6",
+                "Yellow cards per game": "2.7",
+                "Red cards": "2"
+            }
+        }
+    },
+    {
+        "Posicao": "19",
+        "Time": "Fortaleza",
+        "Link": "https://www.sofascore.com/team/football/fortaleza/2020",
+        "J": "21",
+        "V": "3",
+        "E": "6",
+        "D": "12",
+        "SG": "-14",
+        "Gols": "20:34",
+        "Ultimos_5": "D L L L L",
+        "Pts": "15",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "1",
+                "Penalty goals": "2/4",
+                "Free kick goals": "0/13",
+                "Goals from inside the box": "18/164",
+                "Goals from outside the box": "2/105",
+                "Left-footed goals": "6",
+                "Right-footed goals": "7",
+                "Headed goals": "7",
+                "Big chances per game": "2",
+                "Big chances missed per game": "1.5",
+                "Total shots per game": "12.8",
+                "Shots on target per game": "3.8",
+                "Shots off target per game": "4.7",
+                "Blocked shots per game": "4.3",
+                "Succ. dribbles per game": "6.1",
+                "Corners per game": "6.3",
+                "Free kicks per game": "12",
+                "Hit woodwork": "7",
+                "Counter attacks": "25"
+            },
+            "Passes": {
+                "Ball possession": "46.7%",
+                "Accurate passes": "315 (82.2%)",
+                "Acc. own half": "156 (90.9%)",
+                "Acc. opposition half": "164 (70.3%)",
+                "Acc. long balls": "17.9 (47.6%)",
+                "Acc. crosses": "4.7 (21.9%)"
+            },
+            "Defending": {
+                "Clean sheets": "5",
+                "Goals conceded per game": "1.6",
+                "Tackles per game": "18.6",
+                "Interceptions per game": "8.5",
+                "Clearances per game": "23.7",
+                "Saves per game": "3.5",
+                "Balls recovered per game": "45.2",
+                "Errors leading to shot": "8",
+                "Errors leading to goal": "2",
+                "Penalties committed": "4",
+                "Penalty goals conceded": "3",
+                "Clearance off line": "2",
+                "Last man tackle": "3"
+            },
+            "Other": {
+                "Duels won per game": "50.1 (49.9%)",
+                "Ground duels won": "36.5 (50%)",
+                "Aerial duels won": "13.7 (49.7%)",
+                "Possession lost per game": "119.9",
+                "Throw-ins per game": "17.8",
+                "Goal kicks per game": "6.9",
+                "Offsides per game": "2.2",
+                "Fouls per game": "14.1",
+                "Yellow cards per game": "2.9",
+                "Red cards": "5"
+            }
+        }
+    },
+    {
+        "Posicao": "20",
+        "Time": "Sport",
+        "Link": "https://www.sofascore.com/team/football/sport-recife/1959",
+        "J": "20",
+        "V": "1",
+        "E": "7",
+        "D": "12",
+        "SG": "-19",
+        "Gols": "14:33",
+        "Ultimos_5": "D W D L L",
+        "Pts": "10",
+        "Estatisticas_Detalhadas": {
+            "Resumo": {},
+            "Attacking": {
+                "Goals per game": "0.7",
+                "Penalty goals": "1/1",
+                "Free kick goals": "0/14",
+                "Goals from inside the box": "12/148",
+                "Goals from outside the box": "0/106",
+                "Left-footed goals": "3",
+                "Right-footed goals": "6",
+                "Headed goals": "3",
+                "Big chances per game": "1.4",
+                "Big chances missed per game": "1",
+                "Total shots per game": "12.7",
+                "Shots on target per game": "4",
+                "Shots off target per game": "5.2",
+                "Blocked shots per game": "3.6",
+                "Succ. dribbles per game": "7.7",
+                "Corners per game": "6.1",
+                "Free kicks per game": "11.9",
+                "Hit woodwork": "7",
+                "Counter attacks": "20"
+            },
+            "Passes": {
+                "Ball possession": "47.4%",
+                "Accurate passes": "317 (81.4%)",
+                "Acc. own half": "153 (89.9%)",
+                "Acc. opposition half": "169 (70.4%)",
+                "Acc. long balls": "17.7 (51.5%)",
+                "Acc. crosses": "4.6 (22.6%)"
+            },
+            "Defending": {
+                "Clean sheets": "4",
+                "Goals conceded per game": "1.7",
+                "Tackles per game": "16",
+                "Interceptions per game": "9.7",
+                "Clearances per game": "24.6",
+                "Saves per game": "3.5",
+                "Balls recovered per game": "47.5",
+                "Errors leading to shot": "8",
+                "Errors leading to goal": "2",
+                "Penalties committed": "5",
+                "Penalty goals conceded": "4",
+                "Clearance off line": "3",
+                "Last man tackle": "3"
+            },
+            "Other": {
+                "Duels won per game": "49.6 (48%)",
+                "Ground duels won": "35.4 (47.5%)",
+                "Aerial duels won": "14.2 (49.4%)",
+                "Possession lost per game": "127.9",
+                "Throw-ins per game": "20.4",
+                "Goal kicks per game": "7.9",
+                "Offsides per game": "1.9",
+                "Fouls per game": "14.7",
+                "Yellow cards per game": "2.4",
+                "Red cards": "0"
+            }
+        }
+    }
+]
