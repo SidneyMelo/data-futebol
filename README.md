@@ -1,115 +1,114 @@
-Projeto Final - Machine Learning Aplicada I
-============
+# ⚽ Previsão de Resultados de Futebol com Machine Learning
 
-Automação completa para preparação de dados de partidas de futebol, treino de
-modelos de previsão de resultados e geração de relatorios comparativos.
+Este projeto apresenta um pipeline completo para automação da preparação de dados, treinamento de múltiplos modelos de Machine Learning e geração de relatórios comparativos para prever resultados de partidas de futebol. Ao final, uma aplicação web interativa construída com Streamlit permite testar as previsões.
 
+## ✨ Principais Funcionalidades
 
-Requisitos
-----------
-- Python 3.9+ (recomendado usar o mesmo interpretador do projeto)
-- pip e venv
-- Git (opcional, somente para controle de versao)
+  - **Pipeline de ETL:** Automação da extração, tratamento, limpeza e engenharia de features a partir de dados brutos de partidas.
+  - **Múltiplos Modelos:** Treinamento e avaliação de 9 algoritmos diferentes, desde modelos lineares simples até redes neurais e ensembles como XGBoost e Random Forest.
+  - **Análise Comparativa:** Geração automática de relatórios com métricas de performance, matrizes de confusão e rankings de importância de features.
+  - **Aplicação Interativa:** Interface web com Streamlit para realizar previsões em tempo real, selecionando dois times e obtendo o resultado mais provável.
 
+## 🛠️ Tecnologias Utilizadas
 
-Instalacao
-----------
-1. Clone ou copie o repositorio.
-2. Crie e ative um ambiente virtual:
+  - **Linguagem:** Python 3.9+
+  - **Bibliotecas de ML/Dados:** Pandas, Scikit-learn, XGBoost, Matplotlib, Seaborn
+  - **Aplicação Web:** Streamlit
+  - **Serialização de Modelos:** Joblib
 
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate   # Windows: .venv\Scripts\activate
-   ```
+## 📂 Estrutura do Projeto
 
-3. Instale as dependencias:
+```
+.
+├── 📂 data/             # Dados brutos do projeto
+├── 📂 processed/        # Saídas intermediárias geradas pelo pipeline
+├── 📂 models/           # Modelos treinados e serializados (.joblib)
+├── 📂 results/          # Relatórios, gráficos e tabelas finais
+│   ├── 📂 plots/
+│   └── 📂 tables/
+├── 📜 01-processar_jogadores.py
+├── ...                  # Scripts de 01 a 09 para o pipeline de dados
+├── 📜 treinar_modelo_*.py # Scripts para treinamento de cada modelo
+├── 📜 10-comparativos.py  # Script para gerar relatórios consolidados
+└── 📜 app.py             # Aplicação web com Streamlit
+```
 
-   ```bash
-   pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
+## 🚀 Instalação e Configuração
 
+**1. Clone o repositório**
 
-Estrutura Principal
--------------------
-- `data/`: dados brutos do projeto.
-- `processed/`: saidas intermediarias geradas durante o pipeline.
-- `models/`: modelos treinados (.joblib).
-- `results/`: tabelas e graficos comparativos.
-- `01-...` ate `09-...`: scripts de preparacao/engenharia de dados.
-- `treinar_modelo_*.py`: rotinas de treino para cada algoritmo.
-- `10-comparativos.py`: gera relatorios consolidados dos modelos.
+```bash
+git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
+cd SEU-REPOSITORIO
+```
 
+**2. Crie e ative um ambiente virtual**
 
-Pipeline de Dados
------------------
-Execute os scripts na ordem abaixo. Cada etapa espera que a anterior tenha sido
-concluida com sucesso.
+```bash
+# Linux/macOS
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Windows
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+**3. Instale as dependências**
+
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+## ⚙️ Como Executar
+
+Você pode executar cada etapa individualmente ou rodar o pipeline completo com o script de execução rápida.
+
+### Execução Passo a Passo
+
+Execute os scripts na ordem numérica para garantir que os dados sejam processados corretamente.
+
+**1. Pipeline de Preparação de Dados**
 
 ```bash
 python 01-processar_jogadores.py
 python 02-processar_jogos.py
-python 03-processar_times.py
-python 04-extrair_detalhes_jogos.py
-python 05-gerar_dataset_rating.py
-python 06-criar_dataset_treinamento.py
-python 07-limpar_dataset_final.py
-python 08-enriquecer_dataset_com_forma.py
+# ... e assim por diante até o script 09
 python 09-enriquecer_dataset_com_feature_diferenca.py
 ```
 
-Ao final, o arquivo `processed/dataset_com_features_diferenca.csv` concentrara
-as features utilizadas pelos modelos.
+Ao final desta etapa, o arquivo `processed/dataset_com_features_diferenca.csv` estará pronto para o treinamento.
 
-
-Treinamento dos Modelos
------------------------
-Cada script salva automaticamente o artefato treinado na pasta `models/` usando
-o formato `.joblib`.
+**2. Treinamento dos Modelos**
+Cada script treina um modelo e o salva na pasta `models/`.
 
 ```bash
-python treinar_modelo_logistic.py          # Regressao Logistica
-python treinar_modelo_linear.py            # Regressao Linear (classificacao)
-python treinar_modelo_knn.py               # k-NN
-python treinar_modelo_bagging_boosting.py  # Ensemble Bagging/Boosting
-python treinar_modelo_rf_cv.py             # Random Forest com GridSearch
-python treinar_modelo_rf.py                # Random Forest simples
-python treinar_modelo_xgboost.py           # XGBoost
-python treinar_modelo_rede_neural.py       # MLP basica
-python treinar_modelo_rede_neural_cv.py    # MLP otimizada (GridSearch)
+python treinar_modelo_logistic.py       # Regressão Logística
+python treinar_modelo_rf_cv.py          # Random Forest com GridSearch
+python treinar_modelo_rede_neural_cv.py # MLP otimizada com GridSearch
+# ... execute os demais scripts de treinamento
 ```
 
-Observacoes:
-- Alguns modelos fazem validacao cruzada extensa; aguarde a finalizacao antes
-  de iniciar o proximo.
-- Os treinos assumem que o pipeline de dados foi executado e que os arquivos da
-  pasta `processed/` estao disponiveis.
+*Atenção: Modelos com validação cruzada (CV) podem levar mais tempo para serem executados.*
 
-
-Relatorios Comparativos
------------------------
-Com os modelos prontos, gere os diagnosticos consolidados:
+**3. Geração de Relatórios Comparativos**
 
 ```bash
 python 10-comparativos.py
 ```
 
-Esse script produz:
-- graficos de balanceamento antes/depois da limpeza (`results/plots/`),
-- metricas resumidas por modelo (`results/tables/metrics_summary.*`),
-- matrizes de confusao (absolutas e normalizadas),
-- ranking de importancia de features do melhor modelo (MLP otimizada).
+### Execução Completa (Script)
 
-
-Execucao Rapida
----------------
-Para rodar todo o fluxo em sequencia (apos instalar dependencias):
+Para rodar todo o fluxo de uma vez (em ambiente Linux/macOS):
 
 ```bash
-for script in 01 02 03 04 05 06 07 08 09; do
-    python ${script}-*
+# Pipeline de Dados
+for i in $(seq -w 1 9); do
+    python ${i}-*.py
 done
 
+# Treinamento dos Modelos
 python treinar_modelo_logistic.py
 python treinar_modelo_linear.py
 python treinar_modelo_knn.py
@@ -119,19 +118,28 @@ python treinar_modelo_rf.py
 python treinar_modelo_xgboost.py
 python treinar_modelo_rede_neural.py
 python treinar_modelo_rede_neural_cv.py
+
+# Relatórios Finais
 python 10-comparativos.py
 ```
 
-Adapte o snippet acima conforme o shell utilizado (Windows PowerShell/CMD
-precisara de scripts separados).
+## 📊 Aplicação Web com Streamlit
 
-
-Aplicacao Web (Streamlit)
-------------------------
-Um prototipo de interface esta disponivel em `app.py`. Depois de treinar os modelos, execute:
+Após treinar os modelos, você pode iniciar a interface interativa para fazer previsões.
 
 ```bash
 streamlit run app.py
 ```
 
-A aplicação permite escolher dois times, aplica o mesmo pipeline de preprocessamento e exibe a previsao do resultado. Certifique-se de que a pasta `models/` contenha os artefatos `.joblib` recem-treinados antes de iniciar o Streamlit.
+A aplicação carregará os modelos da pasta `models/` e permitirá que você escolha dois times para prever o resultado da partida.
+
+![tela do app streamlit para predição](https://i.ibb.co/d0ndL2yZ/app-ss.png)
+
+## 📈 Resultados Gerados
+
+O script `10-comparativos.py` gera os seguintes artefatos na pasta `results/`:
+
+  - **Gráficos de balanceamento** das classes antes e depois da limpeza.
+  - **Tabelas de métricas** (Acurácia, Precisão, Recall, F1-Score) para cada modelo.
+  - **Matrizes de confusão** (absolutas e normalizadas) para análise de erros.
+  - **Ranking de importância de features** do melhor modelo (MLP otimizada).
